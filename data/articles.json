@@ -1,0 +1,337 @@
+[
+  {
+    "id": "artikel-jumat-bersih",
+    "animasi": {
+      "kartu_judul": {
+        "animasi": "naik",
+        "mode": "kata",
+        "durasi": 0.6,
+        "stagger": 0.05
+      },
+      "kicker": {
+        "animasi": "balok-lewat",
+        "arah": "kiri",
+        "durasi": 0.8
+      },
+      "judul": {
+        "animasi": "geser",
+        "mode": "kata",
+        "arah": "kanan",
+        "jarak": 40,
+        "durasi": 0.6,
+        "stagger": 0.08
+      },
+      "deck": {
+        "animasi": "perjelas",
+        "mode": "baris",
+        "durasi": 0.8,
+        "stagger": 0.09
+      },
+      "paragraf": {
+        "animasi": "naik",
+        "mode": "baris",
+        "arah": "bawah",
+        "jarak": 20,
+        "durasi": 0.65,
+        "stagger": 0.07
+      },
+      "kutipan": {
+        "animasi": "meletup",
+        "mode": "kata",
+        "stagger": 0.05
+      }
+    },
+    "kicker": "Lingkungan · Kegiatan Sekolah",
+    "judul": "Jumat Bersih, Siswa SMKN 3 Lubuklinggau Tanam Tanaman Hias",
+    "ringkasan": "Pagi itu polybag, tanah, dan pupuk berpindah dari tangan ke tangan. Bedanya Jumat Bersih kali ini? Usul langsung dari Kepala Sekolah. Apa yang sebenarnya mau dicapai dengan penanaman di depan ruang tamu?",
+    "thumbnail": "assets/jumat-pembersihan/galeri-1.webp",
+    "thumbnailAlt": "Siswa SMKN 3 Lubuklinggau menanam tanaman hias saat Jumat Bersih",
+    "reporter": "Raffid Mahendra",
+    "lokasi": "SMKN 3 Lubuklinggau",
+    "tanggal": "20 November 2026",
+    "deck": "Lewat Jumat Bersih, siswa bersama guru menata dan menanam berbagai tanaman di depan ruang tamu sekolah. Tujuannya sederhana: menambah hijau dan membuat lingkungan lebih asri.",
+    "hero": {
+      "src": "assets/jumat-pembersihan/wawancara.webp",
+      "alt": "Raffid Mahendra mewawancarai guru SMKN 3 Lubuklinggau",
+      "caption": "Raffid Mahendra mewawancarai Apriana Suzanti, S.Pd., soal kegiatan Jumat Bersih dan penanaman tanaman di sekolah."
+    },
+    "konten": [
+      {
+        "tipe": "paragraf",
+        "gaya": "lead",
+        "teks": "Lubuklinggau — Jumat, 20 November 2026, SMKN 3 Lubuklinggau menggelar Jumat Bersih. Selain membersihkan area sekolah, siswa dan siswi juga menanam tanaman hias di depan ruang tamu. Kegiatan ini jadi salah satu cara sekolah menambah tanaman dan membuat halaman lebih hijau serta nyaman."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Dari wawancara dengan Apriana Suzanti, S.Pd., penanaman dilakukan memakai polybag. Siswa bekerja bersama: menyiapkan tanah, menaruh pupuk, menanam, lalu menyiram agar tanaman bisa tumbuh baik."
+      },
+      {
+        "tipe": "judul",
+        "teks": "Kerja Sama Siswa Jadi Kunci"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Supaya cepat dan rapi, siswa membagi tugas. Ada yang mengisi tanah ke polybag, ada yang menambahkan pupuk, menanam bibit, dan menyiram. Setiap orang punya peran, jadi semuanya ikut bergerak."
+      },
+      {
+        "tipe": "kutipan",
+        "teks": "“Kegiatan ini dilakukan untuk mengembangbiakkan tanaman yang ada serta melakukan penghijauan di beberapa lokasi di SMKN 3 Lubuklinggau agar lingkungan menjadi lebih asri dan segar.”"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Menurut Apriana Suzanti, S.Pd., ide ini datang dari Kepala SMKN 3 Lubuklinggau, Suhar Jendro, S.Pd., M.Pd. Penanaman tidak cuma di depan ruang tamu, tapi juga bagian dari upaya penghijauan di beberapa titik sekolah."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-jumat-bersih",
+        "gambar": [
+          {
+            "src": "assets/jumat-pembersihan/galeri-1.webp",
+            "alt": "Siswa menanam tanaman ke dalam polybag",
+            "caption": "Siswa mengisi polybag dengan media tanam dan menanam tumbuhan."
+          },
+          {
+            "src": "assets/jumat-pembersihan/galeri-2.webp",
+            "alt": "Kegiatan Jumat Bersih di halaman SMKN 3 Lubuklinggau",
+            "caption": "Siswa dan guru bergotong royong merapikan serta menghijaukan lingkungan sekolah."
+          }
+        ]
+      },
+      {
+        "tipe": "judul",
+        "teks": "Lingkungan Sekolah yang Lebih Asri"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Jumat Bersih kali ini menunjukkan bahwa kepedulian terhadap lingkungan bisa dimulai dari hal kecil yang dikerjakan bersama. Dengan pembagian tugas dan semangat gotong royong, proses penanaman berjalan lebih efektif."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Harapannya, tanaman yang sudah ditanam terus dirawat. Lingkungan sekolah yang hijau dan tertata bisa membuat suasana lebih nyaman bagi seluruh warga SMKN 3 Lubuklinggau."
+      }
+    ],
+    "fakta": {
+      "id": "tentang-jumat-bersih",
+      "judul": "FAKTA KEGIATAN · 5W + 1H",
+      "poin": [
+        {
+          "label": "Apa",
+          "teks": "Jumat Bersih dan penanaman tanaman hias serta tanaman lainnya."
+        },
+        {
+          "label": "Siapa",
+          "teks": "Siswa dan siswi SMKN 3 Lubuklinggau; diusulkan oleh Kepala Sekolah, Suhar Jendro, S.Pd., M.Pd."
+        },
+        {
+          "label": "Kapan",
+          "teks": "Jumat, 20 November 2026."
+        },
+        {
+          "label": "Di mana",
+          "teks": "Area depan ruang tamu sekolah; tanaman ditanam memakai polybag."
+        },
+        {
+          "label": "Mengapa",
+          "teks": "Mengembangbiakkan tanaman dan melakukan penghijauan agar lingkungan sekolah lebih asri dan segar."
+        },
+        {
+          "label": "Bagaimana",
+          "teks": "Siswa membagi tugas mengisi tanah, menambahkan pupuk, menanam, dan menyiram."
+        }
+      ]
+    },
+    "kredit": {
+      "id": "kredit-jumat-bersih",
+      "judul": "Kredit Redaksi",
+      "daftar": [
+        {
+          "label": "Editor Video",
+          "nama": [
+            "Raffid Mahendra · X RPL"
+          ]
+        },
+        {
+          "label": "Web Editor",
+          "nama": [
+            "Raffid Mahendra · X RPL",
+            "Raihan Kanz Akbar Riyanto · X RPL"
+          ]
+        },
+        {
+          "label": "Cameraman",
+          "nama": [
+            "Vazel Al-Raffi Rizky Putra"
+          ]
+        },
+        {
+          "label": "Pewawancara",
+          "nama": [
+            "Raffid Mahendra · X RPL"
+          ]
+        },
+        {
+          "label": "Narasumber",
+          "nama": [
+            "Apriana Suzanti, S.Pd."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "hari-guru-nasional-2026",
+    "kicker": "Pendidikan · Kegiatan Sekolah",
+    "judul": "SMK Negeri 3 Lubuklinggau Peringati Hari Guru Nasional 2026 dengan Semangat Kebersamaan",
+    "ringkasan": "Peringatan Hari Guru Nasional diisi upacara, penampilan ekstrakurikuler, serta apresiasi atas prestasi guru SMK Negeri 3 Lubuklinggau.",
+    "thumbnail": "assets/hari-guru-2026/pawai-pedang-pora.jpg",
+    "thumbnailAlt": "Pawai penyambutan kepala sekolah, guru, dan staf melalui Pedang Pora Pramuka",
+    "reporter": "Fazel Al-Raffi Riski Putra",
+    "lokasi": "SMK Negeri 3 Lubuklinggau",
+    "tanggal": "Hari Guru Nasional 2026",
+    "deck": "Kepala sekolah menyampaikan apresiasi kepada seluruh warga sekolah yang terlibat dalam menyukseskan peringatan Hari Guru Nasional tahun ini.",
+    "hero": {
+      "src": "assets/hari-guru-2026/wawancara-kepala-sekolah.jpg",
+      "alt": "Wawancara Tim Literasi bersama Kepala SMK Negeri 3 Lubuklinggau, Suharjendro, S.Pd., M.Pd.",
+      "caption": "Tim Literasi mewawancarai Kepala SMK Negeri 3 Lubuklinggau, Bapak Suharjendro, S.Pd., M.Pd."
+    },
+    "konten": [
+      {
+        "tipe": "paragraf",
+        "gaya": "lead",
+        "teks": "SMK Negeri 3 Lubuklinggau memperingati Hari Guru Nasional 2026 melalui rangkaian kegiatan yang berlangsung lancar dan meriah. Kegiatan ini mendapat dukungan dari seluruh warga sekolah, mulai dari kepala sekolah, guru, staf tata usaha, tenaga kebersihan, petugas keamanan, OSIS, hingga siswa-siswi."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Dalam wawancara bersama Tim Literasi, Kepala SMK Negeri 3 Lubuklinggau, Bapak Suharjendro, S.Pd., M.Pd., menyampaikan bahwa kelancaran kegiatan tidak terlepas dari dukungan dan kerja sama seluruh warga sekolah. Beliau juga mengapresiasi para guru yang bertugas sebagai petugas upacara sehingga pelaksanaan upacara berjalan dengan baik."
+      },
+      {
+        "tipe": "judul",
+        "teks": "Penampilan dan Persembahan dari Ekstrakurikuler"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Rangkaian peringatan turut dimeriahkan dengan berbagai penampilan dan persembahan dari organisasi serta ekstrakurikuler sekolah. Anggota Pramuka menyambut kedatangan kepala sekolah, guru, dan staf melalui barisan Pedang Pora saat memasuki lapangan upacara. Pramuka juga menampilkan persembahan dan menyampaikan ucapan selamat Hari Guru Nasional."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Selain Pramuka, anggota ekstrakurikuler Pencak Silat turut menampilkan pertunjukan sebagai bentuk penghormatan dan apresiasi kepada para guru. Petugas pengibaran bendera dalam upacara melibatkan anggota Paskibraka, guru, dan staf SMK Negeri 3 Lubuklinggau."
+      },
+      {
+        "tipe": "judul",
+        "teks": "Puncak Peringatan Tingkat Provinsi"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Bapak Suharjendro menjelaskan bahwa puncak kegiatan Hari Guru Nasional tingkat Provinsi Sumatera Selatan dilaksanakan di Martapura, Kabupaten Ogan Komering Ulu Timur (OKU Timur). Sementara itu, kegiatan di masing-masing sekolah dapat disesuaikan dengan kreativitas dan improvisasi setiap satuan pendidikan."
+      },
+      {
+        "tipe": "judul",
+        "teks": "Prestasi Guru SMK Negeri 3 Lubuklinggau"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Dalam kesempatan tersebut, Bapak Suharjendro juga menyampaikan kabar membanggakan mengenai prestasi pendidik SMK Negeri 3 Lubuklinggau. Bapak Al Farisi Grita, M.Kom., berhasil meraih Juara 3 Guru Transformatif tingkat Provinsi Sumatera Selatan. Sementara itu, Ibu Lia Purnamasari, S.Pd., masuk dalam nominasi penulis esai terbaik guru tingkat Provinsi Sumatera Selatan."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Menutup wawancara, Bapak Suharjendro menyampaikan terima kasih dan apresiasi sebesar-besarnya kepada seluruh guru, staf, serta siswa-siswi yang telah berpartisipasi dan bekerja sama dalam menyukseskan peringatan Hari Guru Nasional tahun 2026."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-hari-guru-2026",
+        "gambar": [
+          {
+            "src": "assets/hari-guru-2026/pawai-pedang-pora.jpg",
+            "alt": "Pawai kepala sekolah, guru, dan staf melewati Pedang Pora Pramuka",
+            "caption": "Pawai penyambutan kepala sekolah, guru, dan staf SMK Negeri 3 Lubuklinggau melalui barisan Pedang Pora Pramuka."
+          },
+          {
+            "src": "assets/hari-guru-2026/penampilan-pramuka.jpg",
+            "alt": "Penampilan anggota Pramuka pada peringatan Hari Guru Nasional",
+            "caption": "Penampilan dan ucapan Hari Guru Nasional dari Pramuka SMK Negeri 3 Lubuklinggau."
+          },
+          {
+            "src": "assets/hari-guru-2026/pertunjukan-pencak-silat.jpg",
+            "alt": "Anggota pencak silat berfoto dengan spanduk Hari Guru Nasional",
+            "caption": "Persembahan dari anggota ekstrakurikuler Pencak Silat SMK Negeri 3 Lubuklinggau."
+          },
+          {
+            "src": "assets/hari-guru-2026/petugas-pengibar-bendera.jpg",
+            "alt": "Guru dan staf bersiap dalam barisan petugas upacara",
+            "caption": "Petugas pengibaran bendera yang terdiri dari anggota Paskibraka, guru, dan staf SMK Negeri 3 Lubuklinggau."
+          },
+          {
+            "src": "assets/hari-guru-2026/penghargaan-guru.jpg",
+            "alt": "Dokumentasi penghargaan guru SMK Negeri 3 Lubuklinggau",
+            "caption": "Apresiasi atas prestasi Al Farisi Grita, M.Kom., Juara 3 Guru Transformatif Sumatera Selatan, dan Lia Purnamasari, S.Pd., nominasi penulis esai terbaik guru Sumatera Selatan."
+          },
+          {
+            "src": "assets/hari-guru-2026/wawancara-kepala-sekolah.jpg",
+            "alt": "Tim Literasi mewawancarai Kepala Sekolah",
+            "caption": "Wawancara Tim Literasi bersama Kepala SMK Negeri 3 Lubuklinggau, Bapak Suharjendro, S.Pd., M.Pd."
+          }
+        ]
+      }
+    ],
+    "fakta": {
+      "id": "tentang-hari-guru-2026",
+      "judul": "FAKTA KEGIATAN · 5W + 1H",
+      "poin": [
+        {
+          "label": "Apa",
+          "teks": "Peringatan Hari Guru Nasional 2026 di SMK Negeri 3 Lubuklinggau."
+        },
+        {
+          "label": "Siapa",
+          "teks": "Kepala sekolah, guru, staf tata usaha, tenaga kebersihan, petugas keamanan, OSIS, siswa-siswi, Pramuka, Paskibraka, dan ekstrakurikuler Pencak Silat."
+        },
+        {
+          "label": "Kapan",
+          "teks": "Dalam rangka Hari Guru Nasional tahun 2026."
+        },
+        {
+          "label": "Di mana",
+          "teks": "SMK Negeri 3 Lubuklinggau; puncak tingkat Provinsi Sumatera Selatan dilaksanakan di Martapura, OKU Timur."
+        },
+        {
+          "label": "Mengapa",
+          "teks": "Memperingati Hari Guru Nasional serta memberikan penghormatan dan apresiasi kepada para guru."
+        },
+        {
+          "label": "Bagaimana",
+          "teks": "Melalui upacara, pawai Pedang Pora, penampilan ekstrakurikuler, dan apresiasi prestasi guru."
+        }
+      ]
+    },
+    "kredit": {
+      "id": "kredit-hari-guru-2026",
+      "judul": "Kredit Peliputan",
+      "daftar": [
+        {
+          "label": "Pewawancara",
+          "nama": [
+            "Fazel Al-Raffi Riski Putra · X RPL"
+          ]
+        },
+        {
+          "label": "Cameraman",
+          "nama": [
+            "Raffid Mahendra · X RPL"
+          ]
+        },
+        {
+          "label": "Web Editor",
+          "nama": [
+            "Raffid Mahendra · X RPL"
+          ]
+        },
+        {
+          "label": "Narasumber",
+          "nama": [
+            "Suharjendro, S.Pd., M.Pd."
+          ]
+        }
+      ]
+    }
+  }
+]
