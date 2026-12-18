@@ -4984,7 +4984,18 @@
         });
       }
 
-      var ARTIKEL_SLUG = {"artikel-jumat-bersih":"jumat-bersih-smkn-3-lubuklinggau","hari-guru-nasional-2026":"hari-guru-nasional-smkn-3-lubuklinggau-2026","seleksi-duta-literasi-duta-baca-2026":"seleksi-duta-literasi-duta-baca-smkn-3-lubuklinggau-2026"};
+      /* URL artikel khusus; desain dan sistem animasi asli tetap dipakai. */
+      var ARTIKEL_SLUG = {
+        "artikel-jumat-bersih": "jumat-bersih-smkn-3-lubuklinggau",
+        "hari-guru-nasional-2026": "hari-guru-nasional-smkn-3-lubuklinggau-2026",
+        "seleksi-duta-literasi-duta-baca-2026": "seleksi-duta-literasi-duta-baca-smkn-3-lubuklinggau-2026"
+      };
+      var ARTIKEL_ID_DARI_PATH = {
+        "jumat-bersih-smkn-3-lubuklinggau": "artikel-jumat-bersih",
+        "hari-guru-nasional-smkn-3-lubuklinggau-2026": "hari-guru-nasional-2026",
+        "seleksi-duta-literasi-duta-baca-smkn-3-lubuklinggau-2026": "seleksi-duta-literasi-duta-baca-2026"
+      };
+
       function renderKartuBerita() {
         var grid = document.querySelector(".news-grid");
         if (!grid) return;
@@ -4997,9 +5008,9 @@
 
         grid.innerHTML = ARTIKEL_LIST.map(function (a, i) {
           return (
-            '<a class="news-card reveal" data-article-id="' +
-            a.id +
-            '" href="berita/' + (ARTIKEL_SLUG[a.id] || a.id) + '/" style="--reveal-delay:' +
+            '<a class="news-card reveal" href="/berita/' +
+            (ARTIKEL_SLUG[a.id] || a.id) +
+            '/" style="--reveal-delay:' +
             (i * 0.09).toFixed(2) +
             's">' +
             '<div class="news-card-thumb"><img src="' +
@@ -5893,7 +5904,7 @@
             });
           }
           var kartu = document.querySelector(
-            '.news-card[data-article-id="' + a.id + '"]',
+            '.news-card[href="#' + a.id + '"]',
           );
           if (kartu) {
             Object.keys(PERAN_KARTU).forEach(function (peran) {
@@ -7056,7 +7067,7 @@
 
       function cardThumb(viewId) {
         return document.querySelector(
-          'a.news-card[data-article-id="' + viewId + '"] .news-card-thumb',
+          'a.news-card[href="#' + viewId + '"] .news-card-thumb',
         );
       }
 
@@ -7152,6 +7163,10 @@
       }
 
       function navigateHash(hash) {
+        if (hash === "beranda" && /^\\/berita\\//.test(location.pathname)) {
+          location.href = "/";
+          return;
+        }
         var h = "#" + hash;
         if (location.hash === h) {
           literlyRoute();
@@ -7162,7 +7177,9 @@
       }
 
       function literlyRoute() {
-        var hash = (location.hash || "#beranda").slice(1);
+        var pathMatch = location.pathname.match(/^\\/berita\\/([^/]+)\\/?$/);
+        var pathArticleId = pathMatch ? ARTIKEL_ID_DARI_PATH[pathMatch[1]] : null;
+        var hash = (location.hash || (pathArticleId ? "#" + pathArticleId : "#beranda")).slice(1);
         var target =
           document.getElementById(hash) || document.getElementById("beranda");
         var view =
@@ -9269,7 +9286,7 @@
         return Promise.reject(new Error("clipboard"));
       }
       function ltTautan(id) {
-        return new URL("berita/" + (ARTIKEL_SLUG[id] || id) + "/", document.baseURI).href;
+        return location.href.split("#")[0] + "#" + id;
       }
       function ltTombol(teks, kelas) {
         return kcTombol(teks, "kc-terang " + (kelas || ""));
@@ -9360,7 +9377,7 @@
           menu.addEventListener("click", function (e) {
             var it = e.target.closest("[data-a]");
             if (!it) return;
-            if (it.dataset.a === "baca") location.href = "berita/" + (ARTIKEL_SLUG[data.id] || data.id) + "/";
+            if (it.dataset.a === "baca") location.hash = data.id;
             if (it.dataset.a === "simpan") { ltUbah("lt_simpan", data.id); saring(); }
             if (it.dataset.a === "salin") ltSalin(ltTautan(data.id)).catch(function () {});
             menu.tutup();
