@@ -333,5 +333,224 @@
         }
       ]
     }
+  },
+  {
+    "id": "seleksi-duta-literasi-duta-baca-2026",
+    "kicker": "Literasi · Kegiatan Sekolah",
+    "judul": "17 Siswa Bersaing dalam Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
+    "ringkasan": "Seleksi menjadi ruang bagi siswa untuk memaparkan kisah hidup, prestasi, dan minat membaca melalui presentasi lima menit serta sesi tanya jawab bersama dewan juri.",
+    "thumbnail": "assets/duta-literasi/foto-bersama.webp",
+    "thumbnailAlt": "Foto bersama peserta dan pihak yang terlibat dalam Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
+    "reporter": "Tim Literly News",
+    "lokasi": "SMKN 3 Lubuklinggau",
+    "tanggal": "18 November 2026",
+    "deck": "Sebanyak 17 siswa kelas X dan XI mengikuti seleksi yang digelar Perpustakaan SMK Negeri 3 Lubuklinggau. Peserta dinilai melalui aspek pengetahuan, bakat minat dan prestasi, serta adab.",
+    "hero": {
+      "src": "assets/duta-literasi/foto-bersama.webp",
+      "alt": "Foto bersama kegiatan Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
+      "caption": "Peserta dan pihak yang terlibat dalam Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau. (Foto: Dokumentasi kegiatan)"
+    },
+    "konten": [
+      {
+        "tipe": "paragraf",
+        "gaya": "lead",
+        "teks": "Lubuklinggau — Sebanyak 17 siswa kelas X dan XI mengikuti Seleksi Duta Literasi dan Duta Baca di SMKN 3 Lubuklinggau, Rabu, 18 November 2026. Kegiatan yang diselenggarakan oleh Perpustakaan SMK Negeri 3 Lubuklinggau ini berlangsung di Ruang Perpustakaan mulai pukul 14.00 WIB hingga selesai."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Seleksi Duta Literasi dan Duta Baca dirancang sebagai ruang bagi siswa untuk berbicara tentang diri, prestasi, dan minat membaca mereka. Setiap peserta mendapat waktu lima menit untuk memaparkan kisah hidupnya, capaian yang pernah diraih, serta topik yang dipilih. Seusai pemaparan, peserta menjawab pertanyaan dari dewan juri."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-suasana-seleksi-duta",
+        "gambar": [
+          {
+            "src": "assets/duta-literasi/dewan-juri.webp",
+            "alt": "Dewan juri dalam kegiatan seleksi",
+            "caption": "Dokumentasi dewan juri yang bertugas dalam proses seleksi."
+          },
+          {
+            "src": "assets/duta-literasi/dewan-juri-samping.webp",
+            "alt": "Suasana kegiatan bersama dewan juri",
+            "caption": "Suasana kegiatan Seleksi Duta Literasi dan Duta Baca."
+          }
+        ]
+      },
+      {
+        "tipe": "judul",
+        "teks": "Tiga Aspek Menjadi Dasar Penilaian"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Penilaian mencakup tiga aspek, yaitu pengetahuan, bakat minat dan prestasi, serta adab. Setiap aspek diampu oleh satu orang juri. Pembagian tersebut membuat peserta dinilai dari beberapa sisi, mulai dari wawasan hingga kemampuan dan perilaku."
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Dewan juri terdiri atas Lia Purnamasari, S.Pd. yang menilai aspek pengetahuan; Apriana Suzanti, S.Pd. pada aspek bakat minat dan prestasi; serta Mery Agustina, S.Pd. pada aspek adab."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-dewan-juri-duta",
+        "gambar": [
+          {
+            "src": "assets/duta-literasi/lia-purnamasari.webp",
+            "alt": "Lia Purnamasari, S.Pd.",
+            "caption": "Lia Purnamasari, S.Pd. — juri bidang pengetahuan."
+          },
+          {
+            "src": "assets/duta-literasi/apriana-suzanti.webp",
+            "alt": "Apriana Suzanti, S.Pd.",
+            "caption": "Apriana Suzanti, S.Pd. — juri bidang bakat minat dan prestasi."
+          },
+          {
+            "src": "assets/duta-literasi/mery-agustina.webp",
+            "alt": "Mery Agustina, S.Pd.",
+            "caption": "Mery Agustina, S.Pd. — juri bidang adab."
+          }
+        ]
+      },
+      {
+        "tipe": "judul",
+        "teks": "Acara Dipandu oleh MC dan Dibuka dengan Doa"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Acara dipandu oleh MC Annisa Angelita dari kelas XI TKJ 1, dan dibuka dengan doa yang dibacakan oleh Ramos Prabowo dari kelas XI TAV 2. Keduanya turut mendukung kelancaran rangkaian kegiatan sejak awal acara."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-pemandu-acara-duta",
+        "gambar": [
+          {
+            "src": "assets/duta-literasi/annisa-angelita-mc.webp",
+            "alt": "Annisa Angelita sebagai pembawa acara",
+            "caption": "Annisa Angelita dari kelas XI TKJ 1 bertugas sebagai MC."
+          },
+          {
+            "src": "assets/duta-literasi/ramos-prabowo-doa.webp",
+            "alt": "Ramos Prabowo membacakan doa",
+            "caption": "Ramos Prabowo dari kelas XI TAV 2 membacakan doa."
+          }
+        ]
+      },
+      {
+        "tipe": "judul",
+        "teks": "17 Siswa Mengikuti Seleksi"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Para peserta berasal dari berbagai program keahlian dan tingkat kelas. Berikut daftar 17 siswa yang mengikuti seleksi berdasarkan data kegiatan:"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "1. Reza Pratama — XI TBSM 1<br>2. Zakia Sabilillah — XI TKJ 2<br>3. Daffa Parizki — XI TKR 3<br>4. Calista Anabela — XI TKJ 2<br>5. Raffid Mahendra — X RPL<br>6. Raka Taulani Fatkhurrohman — XI DPIB 1<br>7. Abyan Khoriuddin — XI DPIB 1<br>8. Vazel Al-Raffi Rizki Putra — X RPL<br>9. Herli Apriadi — XI TAV 1<br>10. Gilang Akbar M — XI TAV 1<br>11. Renza Andira Kurniawan — XI RPL<br>12. Ana Tasya Clara Br. Panggabean — XI DPIB 1<br>13. Tiara Putri Kalora — XI TKJ 3<br>14. Naufal Mustafa — X TKJ 1<br>15. Prataya Mal — XI TKJ 1<br>16. Aditya Suherman — X DPIB<br>17. Dafa Apriandani — XI TKJ 3"
+      },
+      {
+        "tipe": "judul",
+        "teks": "Penerima Gelar Duta"
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Berdasarkan daftar penerima gelar pada dokumentasi kegiatan, siswa yang memperoleh gelar adalah Raffid Mahendra dan Calista Anabela sebagai Duta Literasi; Reza Pratama sebagai Duta Persahabatan; Raka Taulani Fatkhurrohman sebagai Duta Teknologi; serta Zakia Sabilillah, Vazel Al-Raffi Rizki Putra, dan Abyan Khoriuddin sebagai Duta Baca."
+      },
+      {
+        "tipe": "galeri",
+        "id": "galeri-penerima-gelar-duta",
+        "gambar": [
+          {
+            "src": "assets/duta-literasi/raffid-mahendra.webp",
+            "alt": "Raffid Mahendra penerima gelar Duta Literasi",
+            "caption": "Raffid Mahendra — Duta Literasi."
+          },
+          {
+            "src": "assets/duta-literasi/calista-anabela.webp",
+            "alt": "Calista Anabela penerima gelar Duta Literasi",
+            "caption": "Calista Anabela — Duta Literasi."
+          },
+          {
+            "src": "assets/duta-literasi/reza-pratama.webp",
+            "alt": "Reza Pratama penerima gelar Duta Persahabatan",
+            "caption": "Reza Pratama — Duta Persahabatan."
+          },
+          {
+            "src": "assets/duta-literasi/raka-taulani.webp",
+            "alt": "Raka Taulani Fatkhurrohman penerima gelar Duta Teknologi",
+            "caption": "Raka Taulani Fatkhurrohman — Duta Teknologi."
+          },
+          {
+            "src": "assets/duta-literasi/zakia-sabilillah.webp",
+            "alt": "Zakia Sabilillah penerima gelar Duta Baca",
+            "caption": "Zakia Sabilillah — Duta Baca."
+          },
+          {
+            "src": "assets/duta-literasi/vazel-al-raffi.webp",
+            "alt": "Vazel Al-Raffi Rizki Putra penerima gelar Duta Baca",
+            "caption": "Vazel Al-Raffi Rizki Putra — Duta Baca."
+          }
+        ]
+      },
+      {
+        "tipe": "paragraf",
+        "teks": "Seleksi ini menjadi langkah awal bagi siswa yang ingin mengajak teman-temannya gemar membaca dan menulis. Duta Literasi dan Duta Baca diharapkan dapat menjadi teladan, menginspirasi teman-teman, serta terus mempromosikan budaya literasi di lingkungan sekolah."
+      },
+      {
+        "tipe": "kutipan",
+        "teks": "“Duta literasi dan duta baca diharapkan menjadi teladan, menginspirasi teman-teman, dan terus mempromosikan budaya literasi di lingkungan sekolah.”"
+      }
+    ],
+    "fakta": {
+      "id": "fakta-seleksi-duta-literasi",
+      "judul": "FAKTA KEGIATAN · 5W + 1H",
+      "poin": [
+        {
+          "label": "Apa",
+          "teks": "Seleksi Duta Literasi dan Duta Baca."
+        },
+        {
+          "label": "Siapa",
+          "teks": "17 siswa kelas X dan XI SMKN 3 Lubuklinggau."
+        },
+        {
+          "label": "Kapan",
+          "teks": "Rabu, 18 November 2026, pukul 14.00 WIB hingga selesai."
+        },
+        {
+          "label": "Di mana",
+          "teks": "Ruang Perpustakaan SMKN 3 Lubuklinggau."
+        },
+        {
+          "label": "Mengapa",
+          "teks": "Memberi ruang bagi siswa untuk menunjukkan kemampuan dan mendorong budaya membaca serta menulis."
+        },
+        {
+          "label": "Bagaimana",
+          "teks": "Presentasi lima menit setiap peserta, dilanjutkan sesi tanya jawab dan penilaian tiga aspek."
+        }
+      ]
+    },
+    "kredit": {
+      "id": "kredit-seleksi-duta-literasi",
+      "judul": "Kredit Redaksi",
+      "daftar": [
+        {
+          "label": "Penyelenggara",
+          "nama": [
+            "Perpustakaan SMK Negeri 3 Lubuklinggau"
+          ]
+        },
+        {
+          "label": "Dokumentasi",
+          "nama": [
+            "Dokumentasi kegiatan Seleksi Duta Literasi dan Duta Baca"
+          ]
+        },
+        {
+          "label": "Media",
+          "nama": [
+            "LITERLY NEWS · Tim Literasi SMKN 3 Lubuklinggau"
+          ]
+        }
+      ]
+    }
   }
 ]
