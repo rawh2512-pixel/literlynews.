@@ -4984,7 +4984,7 @@
         });
       }
 
-      /* URL artikel khusus; desain dan sistem animasi asli tetap dipakai. */
+      /* URL artikel khusus; kode desain dan animasi asli tidak diubah. */
       var ARTIKEL_SLUG = {
         "artikel-jumat-bersih": "jumat-bersih-smkn-3-lubuklinggau",
         "hari-guru-nasional-2026": "hari-guru-nasional-smkn-3-lubuklinggau-2026",
@@ -7163,7 +7163,7 @@
       }
 
       function navigateHash(hash) {
-        if (hash === "beranda" && /^\\/berita\\//.test(location.pathname)) {
+        if (hash === "beranda" && /^\/berita\//.test(location.pathname)) {
           location.href = "/";
           return;
         }
@@ -7177,7 +7177,7 @@
       }
 
       function literlyRoute() {
-        var pathMatch = location.pathname.match(/^\\/berita\\/([^/]+)\\/?$/);
+        var pathMatch = location.pathname.match(/^\/berita\/([^/]+)\/?$/);
         var pathArticleId = pathMatch ? ARTIKEL_ID_DARI_PATH[pathMatch[1]] : null;
         var hash = (location.hash || (pathArticleId ? "#" + pathArticleId : "#beranda")).slice(1);
         var target =
