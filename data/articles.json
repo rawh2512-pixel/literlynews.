@@ -337,14 +337,14 @@
   {
     "id": "seleksi-duta-literasi-duta-baca-2026",
     "kicker": "Literasi · Kegiatan Sekolah",
-    "judul": "17 Siswa Bersaing dalam Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
+    "judul": "Persaingan Siswa-Siswi SMK Negeri 3 Lubuk Linggau dalam Seleksi Perebutan Duta Literasi dan Duta Baca SMKN 3 Lubuk Linggau",
     "ringkasan": "Seleksi menjadi ruang bagi siswa untuk memaparkan kisah hidup, prestasi, dan minat membaca melalui presentasi lima menit serta sesi tanya jawab bersama dewan juri.",
     "thumbnail": "assets/duta-literasi/foto-bersama.webp",
     "thumbnailAlt": "Foto bersama peserta dan pihak yang terlibat dalam Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
     "reporter": "Tim Literly News",
     "lokasi": "SMKN 3 Lubuklinggau",
     "tanggal": "18 November 2026",
-    "deck": "Sebanyak 17 siswa kelas X dan XI mengikuti seleksi yang digelar Perpustakaan SMK Negeri 3 Lubuklinggau. Peserta dinilai melalui aspek pengetahuan, bakat minat dan prestasi, serta adab.",
+    "deck": "Seleksi Duta Literasi dan Duta Baca ini dirancang sebagai wadah bagi siswa-siswi untuk menunjukkan serta menceritakan profil, prestasi, dan minat membaca mereka. Setiap peserta mendapat waktu lima menit untuk memaparkan kisah hidupnya, pencapaian yang pernah diraih, serta topik yang dipilih dan dikuasai. Sesuai dengan pemaparan tersebut, peserta diwajibkan menjawab setiap pertanyaan dari dewan juri yang memiliki bidang penilaian berbeda-beda.",
     "hero": {
       "src": "assets/duta-literasi/foto-bersama.webp",
       "alt": "Foto bersama kegiatan Seleksi Duta Literasi dan Duta Baca SMKN 3 Lubuklinggau",
@@ -378,7 +378,7 @@
       },
       {
         "tipe": "judul",
-        "teks": "Tiga Aspek Menjadi Dasar Penilaian"
+        "teks": "Tiga Aspek Dasar Penilaian Pada Calon Duta"
       },
       {
         "tipe": "paragraf",
