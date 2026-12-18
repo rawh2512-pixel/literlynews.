@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://literlynews.my.id/sitemap.xml
