@@ -3,124 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090910">
+  <meta name="theme-color" content="#070910">
   <meta name="description" content="The Three Gods — tantangan logika tiga pertanyaan.">
-  <title>THE THREE GODS | Impossible Logic Challenge</title>
+  <title>THE THREE GODS | Cinematic Logic Challenge</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
-
   <header class="topbar">
     <a class="brand" href="#home" aria-label="The Three Gods">3<span>G</span></a>
-    <div class="top-label">LOGIC EXPERIMENT <span>/ 001</span></div>
+    <div class="top-label">THE ANCIENT TRIAL <span> / 001</span></div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">◖ SOUND ON</button>
   </header>
-
   <main>
     <section class="hero" id="home">
-      <div class="eyebrow"><span></span> THE ULTIMATE LOGIC CHALLENGE</div>
+      <div class="hero-art" aria-hidden="true"><div class="halo"></div><div class="obelisk">Ⅲ</div></div>
+      <div class="eyebrow"><span></span> AN ANCIENT TEST OF LOGIC</div>
       <h1>THE THREE<br><em>GODS</em></h1>
-      <p class="hero-subtitle">Three Gods. Three Questions.<br>One Impossible Mystery.</p>
+      <p class="hero-subtitle">Tiga Dewa. Tiga Pertanyaan.<br>Satu Rahasia yang Harus Dipecahkan.</p>
       <div class="gold-rule"></div>
-      <p class="hero-copy">Tiga dewa berdiri di hadapanmu. Satu selalu jujur, satu selalu berbohong, dan satu menjawab secara acak. Bisakah kamu mengungkap identitas mereka?</p>
-      <button class="button button-primary" id="beginButton">ENTER THE CHALLENGE <span>↗</span></button>
-      <div class="scroll-hint">A TEST OF PURE LOGIC <span>•</span> NO GUESSING</div>
+      <p class="hero-copy">Di hadapanmu berdiri tiga dewa. Satu selalu jujur, satu selalu berbohong, dan satu menjawab secara acak. Temukan siapa mereka sebelum rahasia kuil terkunci selamanya.</p>
+      <button class="button button-primary" id="beginButton">MASUK KE DALAM KUIL <span>↗</span></button>
+      <div class="scroll-hint">OBSERVE · QUESTION · DISCOVER</div>
     </section>
 
     <section class="panel-section hidden" id="briefing">
-      <div class="section-tag">01 — THE MYSTERY</div>
-      <h2>MEET THE<br><em>THREE GODS</em></h2>
-      <p class="muted intro-copy">Masing-masing dewa memiliki satu identitas. Identitas mereka tidak pernah berubah.</p>
-
+      <div class="section-tag">BAB I — GERBANG MISTERI</div>
+      <h2>KENALI<br><em>KETIGA DEWA</em></h2>
+      <p class="muted intro-copy">Perhatikan aturan berikut. Kamu akan dipandu satu pertanyaan setiap kali, jadi tidak perlu menghafal seluruh strategi.</p>
       <div class="god-grid">
-        <article class="god-card god-a"><div class="god-mark">A</div><h3>GOD A</h3><p>Identitas belum diketahui</p></article>
-        <article class="god-card god-b"><div class="god-mark">B</div><h3>GOD B</h3><p>Identitas belum diketahui</p></article>
-        <article class="god-card god-c"><div class="god-mark">C</div><h3>GOD C</h3><p>Identitas belum diketahui</p></article>
+        <article class="god-card god-a"><div class="god-portrait">A</div><h3>DEWA A</h3><p>Sosok yang identitasnya tersembunyi.</p></article>
+        <article class="god-card god-b"><div class="god-portrait">B</div><h3>DEWA B</h3><p>Sosok yang identitasnya tersembunyi.</p></article>
+        <article class="god-card god-c"><div class="god-portrait">C</div><h3>DEWA C</h3><p>Sosok yang identitasnya tersembunyi.</p></article>
       </div>
-
       <div class="rules-card">
-        <div class="card-kicker">THE RULES</div>
+        <div class="card-kicker">ATURAN PERMAINAN</div>
         <ul>
-          <li>Satu dewa selalu berkata benar (TRUE).</li>
-          <li>Satu dewa selalu berbohong (FALSE).</li>
-          <li>Satu dewa menjawab secara acak (RANDOM).</li>
-          <li>Mereka hanya menjawab “DA” atau “JA”.</li>
+          <li><b>TRUE</b> — satu dewa selalu berkata jujur.</li>
+          <li><b>FALSE</b> — satu dewa selalu memberikan jawaban bohong.</li>
+          <li><b>RANDOM</b> — satu dewa menjawab secara acak.</li>
+          <li>Mereka hanya mengucapkan “DA” atau “JA”.</li>
           <li>Kamu tidak tahu kata mana yang berarti YA atau TIDAK.</li>
-          <li>Kamu hanya boleh mengajukan maksimal tiga pertanyaan YA/TIDAK.</li>
-          <li>Setiap pertanyaan ditujukan kepada satu dewa.</li>
+          <li>Kamu memiliki tepat tiga pertanyaan. Ikuti pertanyaan yang diberikan sistem.</li>
         </ul>
       </div>
-
-      <div class="important-note"><strong>PERHATIAN:</strong> Pertanyaan berikutnya bergantung pada jawaban sebelumnya. Ikuti alurnya dengan teliti. RANDOM dapat menjawab secara acak, jadi strategi harus dirancang untuk tetap aman.</div>
-      <button class="button button-primary" id="acceptButton">I UNDERSTAND — START <span>↗</span></button>
+      <div class="important-note"><strong>INGAT:</strong> Jangan menebak jawaban dewa. Pilih DA atau JA sesuai ucapan yang kamu dengar. Setelah tiga jawaban, tentukan identitas A, B, dan C.</div>
+      <button class="button button-primary" id="acceptButton">AKU SIAP <span>↗</span></button>
     </section>
 
     <section class="panel-section hidden" id="game">
-      <div class="section-tag">02 — THE INTERROGATION</div>
+      <div class="section-tag">BAB II — RUANG INTEROGASI</div>
       <div class="game-heading">
-        <div><h2>THINK<br><em>CAREFULLY.</em></h2><p class="muted">Gunakan strategi pertanyaan bersarang.</p></div>
+        <div><h2>AJUKAN<br><em>PERTANYAAN.</em></h2><p class="muted">Dengarkan dewa, lalu catat jawabannya.</p></div>
         <div class="counter"><strong id="stepNumber">01</strong><span>/ 03</span></div>
       </div>
-
       <div class="progress"><span id="progressFill"></span></div>
-
+      <div class="scene">
+        <div class="scene-orbit"></div><div class="scene-god" id="sceneGod">A</div>
+        <div class="scene-caption" id="sceneCaption">DEWA A · MENUNGGU PERTANYAAN</div>
+      </div>
       <div class="question-card">
-        <div class="card-kicker" id="questionKicker">QUESTION 01</div>
+        <div class="card-kicker" id="questionKicker">PERTANYAAN 01</div>
         <div class="target-line">TANYAKAN KEPADA <strong id="targetName">DEWA A</strong></div>
         <p class="question-text" id="questionText"></p>
-        <div class="answer-label">JAWABAN DEWA</div>
+        <div class="voice-row">
+          <span id="voiceStatus">Narator akan membacakan pertanyaan.</span>
+          <button class="replay-button" id="replayButton" type="button">↻ DENGARKAN LAGI</button>
+        </div>
+        <div class="answer-label">DEWA MENJAWAB</div>
         <div class="answer-buttons">
           <button class="answer-button" data-answer="DA">DA</button>
           <button class="answer-button" data-answer="JA">JA</button>
         </div>
-        <p class="helper-text" id="helperText">Pilih jawaban yang diberikan oleh dewa.</p>
+        <p class="helper-text" id="helperText">Pilih kata yang kamu dengar dari dewa.</p>
       </div>
-
-      <div class="logic-note">
-        <span class="note-symbol">i</span>
-        <p>Untuk dewa yang bukan RANDOM, bentuk pertanyaan “Jika aku bertanya ... apakah kamu akan menjawab DA?” membuat jawaban DA/JA dapat ditafsirkan tanpa mengetahui arti kedua kata tersebut.</p>
-      </div>
-
-      <div class="history-card">
-        <div class="card-kicker">YOUR QUESTION LOG</div>
-        <ol id="historyList"><li>Belum ada jawaban.</li></ol>
-      </div>
+      <div class="logic-note"><span class="note-symbol">i</span><p><b>Petunjuk:</b> Pertanyaan sudah disusun agar jawaban dewa yang bukan RANDOM bisa dibaca dengan strategi yang sama, meskipun arti DA dan JA belum diketahui.</p></div>
+      <div class="history-card"><div class="card-kicker">CATATAN JAWABANMU</div><ol id="historyList"><li>Belum ada jawaban.</li></ol></div>
     </section>
 
     <section class="panel-section hidden" id="final">
-      <div class="section-tag">03 — FINAL IDENTIFICATION</div>
-      <h2>UNMASK<br><em>THE GODS.</em></h2>
-      <p class="muted intro-copy">Tiga pertanyaan telah selesai. Masukkan kesimpulanmu berdasarkan jawaban yang kamu catat.</p>
-
-      <label class="proof-label">NAMA PESERTA
-        <input id="playerName" type="text" maxlength="80" placeholder="Masukkan nama kamu">
-      </label>
+      <div class="section-tag">BAB III — IDENTITAS TERUNGKAP</div>
+      <h2>BUKA<br><em>TOPENG MEREKA.</em></h2>
+      <p class="muted intro-copy">Kamu telah melewati tiga pertanyaan. Sekarang cocokkan setiap dewa dengan identitasnya.</p>
+      <label class="proof-label">NAMA PESERTA<input id="playerName" type="text" maxlength="80" placeholder="Masukkan nama kamu"></label>
       <div class="form-grid">
-        <label>DEWA A
-          <select id="guessA"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
-        </label>
-        <label>DEWA B
-          <select id="guessB"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
-        </label>
-        <label>DEWA C
-          <select id="guessC"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
-        </label>
+        <label>DEWA A<select id="guessA"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select></label>
+        <label>DEWA B<select id="guessB"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select></label>
+        <label>DEWA C<select id="guessC"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select></label>
       </div>
-
-      <label class="proof-label">PEMBUKTIAN LOGIKA
-        <textarea id="proof" rows="6" placeholder="Jelaskan mengapa strategi tiga pertanyaanmu dapat menentukan identitas ketiga dewa..."></textarea>
-      </label>
-      <button class="button button-primary full-button" id="submitButton">SUBMIT FINAL ANSWER ↗</button>
+      <label class="proof-label">PEMBUKTIAN LOGIKA<textarea id="proof" rows="5" placeholder="Ceritakan secara singkat bagaimana kamu menarik kesimpulan..."></textarea></label>
+      <button class="button button-primary full-button" id="submitButton">UNGKAP IDENTITAS ↗</button>
       <div class="result hidden" id="result" aria-live="polite"></div>
     </section>
-
-    <footer>
-      <div class="footer-brand">THE THREE GODS</div>
-      <p>ONLY THE SHARPEST MINDS WILL PREVAIL.</p>
-      <small>AN EXPERIMENT IN HUMAN LOGIC</small>
-    </footer>
+    <footer><div class="footer-brand">THE THREE GODS</div><p>THE TRUTH IS HIDDEN IN EVERY ANSWER.</p><small>AN EXPERIMENT IN HUMAN LOGIC</small></footer>
   </main>
   <script src="script.js"></script>
 </body>
