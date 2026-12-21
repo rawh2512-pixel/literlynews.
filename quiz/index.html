@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <meta name="description" content="The Three Gods — tantangan logika tiga pertanyaan.">
+  <title>THE THREE GODS | Impossible Logic Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
 
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="The Three Gods">3<span>G</span></a>
+    <div class="top-label">LOGIC EXPERIMENT <span>/ 001</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span></span> THE ULTIMATE LOGIC CHALLENGE</div>
+      <h1>THE THREE<br><em>GODS</em></h1>
+      <p class="hero-subtitle">Three Gods. Three Questions.<br>One Impossible Mystery.</p>
+      <div class="gold-rule"></div>
+      <p class="hero-copy">Tiga dewa berdiri di hadapanmu. Satu selalu jujur, satu selalu berbohong, dan satu menjawab secara acak. Bisakah kamu mengungkap identitas mereka?</p>
+      <button class="button button-primary" id="beginButton">ENTER THE CHALLENGE <span>↗</span></button>
+      <div class="scroll-hint">A TEST OF PURE LOGIC <span>•</span> NO GUESSING</div>
+    </section>
+
+    <section class="panel-section hidden" id="briefing">
+      <div class="section-tag">01 — THE MYSTERY</div>
+      <h2>MEET THE<br><em>THREE GODS</em></h2>
+      <p class="muted intro-copy">Masing-masing dewa memiliki satu identitas. Identitas mereka tidak pernah berubah.</p>
+
+      <div class="god-grid">
+        <article class="god-card god-a"><div class="god-mark">A</div><h3>GOD A</h3><p>Identitas belum diketahui</p></article>
+        <article class="god-card god-b"><div class="god-mark">B</div><h3>GOD B</h3><p>Identitas belum diketahui</p></article>
+        <article class="god-card god-c"><div class="god-mark">C</div><h3>GOD C</h3><p>Identitas belum diketahui</p></article>
+      </div>
+
+      <div class="rules-card">
+        <div class="card-kicker">THE RULES</div>
+        <ul>
+          <li>Satu dewa selalu berkata benar (TRUE).</li>
+          <li>Satu dewa selalu berbohong (FALSE).</li>
+          <li>Satu dewa menjawab secara acak (RANDOM).</li>
+          <li>Mereka hanya menjawab “DA” atau “JA”.</li>
+          <li>Kamu tidak tahu kata mana yang berarti YA atau TIDAK.</li>
+          <li>Kamu hanya boleh mengajukan maksimal tiga pertanyaan YA/TIDAK.</li>
+          <li>Setiap pertanyaan ditujukan kepada satu dewa.</li>
+        </ul>
+      </div>
+
+      <div class="important-note"><strong>PERHATIAN:</strong> Pertanyaan berikutnya bergantung pada jawaban sebelumnya. Ikuti alurnya dengan teliti. RANDOM dapat menjawab secara acak, jadi strategi harus dirancang untuk tetap aman.</div>
+      <button class="button button-primary" id="acceptButton">I UNDERSTAND — START <span>↗</span></button>
+    </section>
+
+    <section class="panel-section hidden" id="game">
+      <div class="section-tag">02 — THE INTERROGATION</div>
+      <div class="game-heading">
+        <div><h2>THINK<br><em>CAREFULLY.</em></h2><p class="muted">Gunakan strategi pertanyaan bersarang.</p></div>
+        <div class="counter"><strong id="stepNumber">01</strong><span>/ 03</span></div>
+      </div>
+
+      <div class="progress"><span id="progressFill"></span></div>
+
+      <div class="question-card">
+        <div class="card-kicker" id="questionKicker">QUESTION 01</div>
+        <div class="target-line">TANYAKAN KEPADA <strong id="targetName">DEWA A</strong></div>
+        <p class="question-text" id="questionText"></p>
+        <div class="answer-label">JAWABAN DEWA</div>
+        <div class="answer-buttons">
+          <button class="answer-button" data-answer="DA">DA</button>
+          <button class="answer-button" data-answer="JA">JA</button>
+        </div>
+        <p class="helper-text" id="helperText">Pilih jawaban yang diberikan oleh dewa.</p>
+      </div>
+
+      <div class="logic-note">
+        <span class="note-symbol">i</span>
+        <p>Untuk dewa yang bukan RANDOM, bentuk pertanyaan “Jika aku bertanya ... apakah kamu akan menjawab DA?” membuat jawaban DA/JA dapat ditafsirkan tanpa mengetahui arti kedua kata tersebut.</p>
+      </div>
+
+      <div class="history-card">
+        <div class="card-kicker">YOUR QUESTION LOG</div>
+        <ol id="historyList"><li>Belum ada jawaban.</li></ol>
+      </div>
+    </section>
+
+    <section class="panel-section hidden" id="final">
+      <div class="section-tag">03 — FINAL IDENTIFICATION</div>
+      <h2>UNMASK<br><em>THE GODS.</em></h2>
+      <p class="muted intro-copy">Tiga pertanyaan telah selesai. Masukkan kesimpulanmu berdasarkan jawaban yang kamu catat.</p>
+
+      <label class="proof-label">NAMA PESERTA
+        <input id="playerName" type="text" maxlength="80" placeholder="Masukkan nama kamu">
+      </label>
+      <div class="form-grid">
+        <label>DEWA A
+          <select id="guessA"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
+        </label>
+        <label>DEWA B
+          <select id="guessB"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
+        </label>
+        <label>DEWA C
+          <select id="guessC"><option value="">Pilih identitas</option><option value="TRUE">TRUE — JUJUR</option><option value="FALSE">FALSE — PEMBOHONG</option><option value="RANDOM">RANDOM — ACAK</option></select>
+        </label>
+      </div>
+
+      <label class="proof-label">PEMBUKTIAN LOGIKA
+        <textarea id="proof" rows="6" placeholder="Jelaskan mengapa strategi tiga pertanyaanmu dapat menentukan identitas ketiga dewa..."></textarea>
+      </label>
+      <button class="button button-primary full-button" id="submitButton">SUBMIT FINAL ANSWER ↗</button>
+      <div class="result hidden" id="result" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">THE THREE GODS</div>
+      <p>ONLY THE SHARPEST MINDS WILL PREVAIL.</p>
+      <small>AN EXPERIMENT IN HUMAN LOGIC</small>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
