@@ -1,163 +1,128 @@
-// THE THREE GODS — cinematic edition
-// Core three-question logic is preserved. Voice uses the browser Speech Synthesis API.
-const $ = id => document.getElementById(id);
-const sections = ["briefing","game","final"];
-let stage = 0, safeGod = null, answers = [], questionPlan = [], soundEnabled = true;
-const prizeURL = "https://wa.me/6283192610735/?text=aku+berhasil";
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = "literly_secret_code_instance_v1";
+  const MAX_SEED = 16777215;
+  let puzzle, attempts = 0, audioCtx = null, musicOn = true, musicTimer = null, musicNodes = [];
 
-function showOnly(id){
-  sections.forEach(section => $(section).classList.add("hidden"));
-  $(id).classList.remove("hidden");
-  $(id).scrollIntoView({behavior:"smooth",block:"start"});
-}
-function tone(freq=440,duration=.12,type="sine",volume=.035){
-  if(!soundEnabled) return;
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-    const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);
-    osc.onended=()=>ctx.close();
-  }catch(e){}
-}
-function speak(text,kind="narrator"){
-  if(!soundEnabled || !("speechSynthesis" in window)){ $("voiceStatus").textContent="Suara otomatis tidak didukung browser ini. Kamu tetap bisa membaca teks.";return; }
-  speechSynthesis.cancel();
-  const utter=new SpeechSynthesisUtterance(text);
-  utter.lang="id-ID";
-  utter.rate=kind==="god"?0.88:0.96;
-  utter.pitch=kind==="god"?0.72:1.04;
-  utter.volume=1;
-  const voices=speechSynthesis.getVoices();
-  const chosen=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith("id"));
-  if(chosen) utter.voice=chosen;
-  utter.onstart=()=>{$("voiceStatus").textContent=kind==="god"?"Suara sang dewa sedang berbicara…":"Narator sedang membacakan…";};
-  utter.onend=()=>{$("voiceStatus").textContent="Tekan “DENGARKAN LAGI” jika ingin mengulang suara.";};
-  utter.onerror=()=>{$("voiceStatus").textContent="Suara tidak tersedia pada perangkat ini. Lanjutkan dengan membaca teks.";};
-  speechSynthesis.speak(utter);
-}
-function narrateQuestion(){
-  if(!questionPlan[stage])return;
-  const p=questionPlan[stage];
-  speak(`Pertanyaan ${stage+1}. Tanyakan kepada Dewa ${p.target}. ${p.display}. Dengarkan jawaban dewa, lalu pilih DA atau JA.`, "narrator");
-}
-$("soundToggle").addEventListener("click",()=>{
-  soundEnabled=!soundEnabled;
-  $("soundToggle").textContent=soundEnabled?"◖ SOUND ON":"◖ SOUND OFF";
-  $("soundToggle").setAttribute("aria-pressed",String(soundEnabled));
-  if(!soundEnabled && "speechSynthesis" in window)speechSynthesis.cancel();
-  if(soundEnabled){tone(620,.16);speak("Suara telah diaktifkan.","narrator");}
-});
-$("beginButton").addEventListener("click",()=>{tone(330,.2);showOnly("briefing");speak("Selamat datang di tantangan Three Gods. Pelajari aturan permainan sebelum memasuki ruang interogasi.");});
-$("acceptButton").addEventListener("click",startInterrogation);
-$("replayButton").addEventListener("click",()=>{tone(520,.08);narrateQuestion();});
-$("submitButton").addEventListener("click",submitAnswer);
-
-function startInterrogation(){
-  stage=0;safeGod=null;answers=[];questionPlan=[];
-  $("historyList").innerHTML="<li>Belum ada jawaban.</li>";
-  showOnly("game");renderQuestion();tone(390,.22,"triangle");
-}
-function embeddedQuestion(proposition){return `“Jika aku bertanya kepadamu ‘${proposition}’, apakah kamu akan menjawab DA?”`;}
-function renderQuestion(){
-  let target,proposition,display;
-  if(stage===0){
-    target="A";proposition="Apakah Dewa B adalah RANDOM?";
-    display=embeddedQuestion(proposition);
-    $("helperText").textContent="Ini pertanyaan pembuka. Catat jawaban Dewa A.";
-  }else if(stage===1){
-    safeGod=answers[0]==="DA"?"C":"B";
-    target=safeGod;proposition="Apakah Dewa A adalah RANDOM?";
-    display=embeddedQuestion(proposition);
-    $("helperText").textContent=`Dewa ${target} dipilih karena dijamin bukan RANDOM berdasarkan jawaban pertama.`;
-  }else{
-    target=safeGod;
-    if(answers[1]==="DA"){
-      proposition="Apakah kamu adalah TRUE?";
-      $("helperText").textContent=`Dewa A sudah teridentifikasi sebagai RANDOM. Pertanyaan terakhir menentukan identitas Dewa ${target}.`;
-    }else{
-      proposition="Apakah Dewa A adalah TRUE?";
-      $("helperText").textContent=`Dewa A bukan RANDOM. Pertanyaan terakhir menentukan apakah Dewa A jujur atau berbohong.`;
+  function hashSeed(n) {
+    let x = (n ^ 0x9e3779b9) >>> 0;
+    return () => {
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+      return (x >>> 0) / 4294967296;
+    };
+  }
+  function getSeed() {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const seed = 1 + Math.floor(Math.random() * MAX_SEED);
+      localStorage.setItem(STORAGE_KEY, String(seed));
+      return seed;
     }
-    display=embeddedQuestion(proposition);
+    const n = Number(raw);
+    return Number.isInteger(n) && n >= 1 && n <= MAX_SEED ? n : 1;
   }
-  questionPlan[stage]={target,proposition,display};
-  $("stepNumber").textContent=String(stage+1).padStart(2,"0");
-  $("questionKicker").textContent=`PERTANYAAN 0${stage+1}`;
-  $("targetName").textContent=`DEWA ${target}`;
-  $("questionText").textContent=display;
-  $("sceneGod").textContent=target;
-  $("sceneCaption").textContent=`DEWA ${target} · MENUNGGU JAWABANMU`;
-  $("progressFill").style.width=`${(stage/3)*100}%`;
-  document.querySelectorAll(".answer-button").forEach(button=>button.onclick=()=>recordAnswer(button.dataset.answer));
-  setTimeout(narrateQuestion,350);
-}
-function recordAnswer(answer){
-  tone(answer==="DA"?520:300,.16,"triangle");
-  answers[stage]=answer;updateHistory();stage++;
-  if(stage<3){renderQuestion();}
-  else{$("progressFill").style.width="100%";showOnly("final");speak("Tiga pertanyaan telah selesai. Sekarang tentukan identitas ketiga dewa.");}
-}
-function updateHistory(){
-  const list=$("historyList");list.innerHTML="";
-  answers.forEach((answer,index)=>{
-    const item=document.createElement("li");
-    item.textContent=`Pertanyaan ${index+1} kepada Dewa ${questionPlan[index].target}: jawaban ${answer}.`;
-    list.appendChild(item);
+  function makePuzzle(seed) {
+    const rand = hashSeed(seed);
+    const digits = ["0","1","2","3","4","5","6","7","8","9"];
+    for (let i = digits.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [digits[i], digits[j]] = [digits[j], digits[i]];
+    }
+    const code = digits.slice(0, 8);
+    const nums = code.map(Number);
+    const sum = nums.reduce((a,b)=>a+b,0);
+    const oddPos = nums.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0);
+    const evenPos = sum - oddPos;
+    const evenCount = nums.filter(n=>n%2===0).length;
+    const weighted = nums.reduce((a,n,i)=>a+n*(i+1),0)%97;
+    const rises = nums.slice(1).filter((n,i)=>n>nums[i]).length;
+    const decoy = (sum + seed % 10 + weighted) % 10;
+    return {code:code.join(""),sum,oddPos,evenPos,evenCount,weighted,rises,decoy,seed};
+  }
+  function renderPuzzle() {
+    const seed = getSeed();
+    puzzle = makePuzzle(seed);
+    attempts = 0;
+    $("puzzleId").textContent = seed.toString(16).toUpperCase().padStart(6,"0");
+    $("clueGrid").innerHTML = [
+      ["CLUE 01",`Jumlah seluruh digit adalah <b>${puzzle.sum}</b>.`],
+      ["CLUE 02",`Jumlah posisi 1, 3, 5, dan 7 adalah <b>${puzzle.oddPos}</b>.`],
+      ["CLUE 03",`Jumlah posisi 2, 4, 6, dan 8 adalah <b>${puzzle.evenPos}</b>.`],
+      ["CLUE 04",`Terdapat <b>${puzzle.evenCount}</b> digit genap.`],
+      ["CLUE 05",`Total (digit × nomor posisi) mod 97 = <b>${puzzle.weighted}</b>.`],
+      ["CLUE 06",`Ada tepat <b>${puzzle.rises}</b> kenaikan dari satu digit ke digit setelahnya.`],
+      ["CLUE 07","Semua digit berbeda. Nol boleh berada di posisi pertama."],
+      ["CLUE 08","Gunakan hasil analisis setiap percobaan untuk menyaring kemungkinan."]
+    ].map(([n,t])=>`<div class="clue-card"><span class="clue-number">${n}</span><strong>${t}</strong></div>`).join("");
+    $("decoyText").textContent = `Digit umpan: ${puzzle.decoy}. Protokol mesin meminta digit ini ditempelkan di akhir hasil (menjadi 9 digit). Brankas hanya menerima 8 digit — abaikan digit umpan saat membuka brankas.`;
+    $("attemptCount").textContent = "000";
+    $("history").innerHTML = `<div class="empty-log"><span>⌁</span><p>Belum ada percobaan.<br>Hasil analisismu akan muncul di sini.</p></div>`;
+    $("inputFeedback").textContent = "SISTEM SIAP. MENUNGGU INPUT.";
+    $("inputFeedback").className = "input-feedback";
+    $("codeInput").value = "";
+    $("vault").classList.remove("unlocked");
+    $("vaultState").textContent = "LOCKED";
+    $("vaultMessage").textContent = "MENUNGGU KODE AKSES...";
+  }
+  function playTone(freq=440,duration=.09,type="sine",volume=.035) {
+    if (!musicOn) return;
+    try {
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime+duration);
+    } catch(e) {}
+  }
+  function startAmbient() {
+    if (!musicOn || musicTimer) return;
+    const play = () => { playTone(55,.7,"sine",.012); setTimeout(()=>playTone(82.4,.6,"triangle",.008),330); };
+    play(); musicTimer = setInterval(play,2100);
+  }
+  function stopAmbient() { if(musicTimer){clearInterval(musicTimer);musicTimer=null;} }
+  function soundToggle() {
+    musicOn = !musicOn;
+    $("soundBtn").textContent = musicOn ? "♫ SOUND ON" : "♫ SOUND OFF";
+    if(musicOn){startAmbient();playTone(660,.12);}else stopAmbient();
+  }
+  function submitGuess(e) {
+    e.preventDefault();
+    const guess = $("codeInput").value.trim();
+    const feedback = $("inputFeedback");
+    if (!/^\d{8}$/.test(guess)) { feedback.textContent="ERROR: MASUKKAN TEPAT 8 ANGKA."; feedback.className="input-feedback error"; playTone(130,.16,"sawtooth"); return; }
+    if (new Set(guess).size !== 8) { feedback.textContent="ERROR: SETIAP DIGIT HARUS BERBEDA."; feedback.className="input-feedback error"; playTone(130,.16,"sawtooth"); return; }
+    attempts++;
+    $("attemptCount").textContent=String(attempts).padStart(3,"0");
+    let exact=0, misplaced=0;
+    for(let i=0;i<8;i++){if(guess[i]===puzzle.code[i])exact++;else if(puzzle.code.includes(guess[i]))misplaced++;}
+    if(guess===puzzle.code){win();return;}
+    const row=document.createElement("div"); row.className="log-row";
+    const digits=document.createElement("div");digits.className="log-code";
+    for(let i=0;i<8;i++){const d=document.createElement("span");d.className="log-digit "+(guess[i]===puzzle.code[i]?"exact":puzzle.code.includes(guess[i])?"misplaced":"");d.textContent=guess[i];digits.appendChild(d);}
+    const meta=document.createElement("div");meta.className="log-meta";meta.innerHTML=`<b>${exact} TEPAT / ${misplaced} ADA</b>PERCOBAAN ${attempts}`;
+    row.append(digits,meta);
+    const history=$("history");if(history.querySelector(".empty-log"))history.innerHTML="";history.prepend(row);
+    feedback.textContent=`ANALISIS: ${exact} DIGIT TEPAT POSISI • ${misplaced} DIGIT BENAR, POSISI SALAH.`;
+    feedback.className="input-feedback "+(exact>=5?"good":"");
+    playTone(exact?420+exact*65:220,.12,exact?"triangle":"square");
+    $("codeInput").value="";
+  }
+  function win() {
+    $("vault").classList.add("unlocked");$("vaultState").textContent="UNLOCKED";$("vaultMessage").textContent="AKSES DITERIMA — BRANKAS TERBUKA";
+    $("winCode").textContent=puzzle.code;$("winOverlay").classList.add("show");$("winOverlay").setAttribute("aria-hidden","false");
+    [440,554,659,880].forEach((f,i)=>setTimeout(()=>playTone(f,.3,"triangle",.06),i*130));
+  }
+  function closeWin(){$("winOverlay").classList.remove("show");$("winOverlay").setAttribute("aria-hidden","true");}
+  $("guessForm").addEventListener("submit",submitGuess);
+  $("soundBtn").addEventListener("click",soundToggle);
+  $("newPuzzleBtn").addEventListener("click",()=>{
+    let next=(getSeed()+1)%MAX_SEED;if(next===0)next=1;localStorage.setItem(STORAGE_KEY,String(next));renderPuzzle();playTone(520,.12);
   });
-}
-function deriveIdentity(){
-  const identity={},X=safeGod;
-  if(answers[1]==="DA"){
-    identity.A="RANDOM";
-    identity[X]=answers[2]==="DA"?"TRUE":"FALSE";
-    const other=["A","B","C"].find(g=>g!=="A"&&g!==X);
-    identity[other]=identity[X]==="TRUE"?"FALSE":"TRUE";
-  }else{
-    identity.A=answers[2]==="DA"?"TRUE":"FALSE";
-    identity[X]=identity.A==="TRUE"?"FALSE":"TRUE";
-    const other=["A","B","C"].find(g=>g!=="A"&&g!==X);
-    identity[other]="RANDOM";
-  }
-  return identity;
-}
-function submitAnswer(){
-  const name=$("playerName").value.trim()||"Peserta";
-  const guesses={A:$("guessA").value,B:$("guessB").value,C:$("guessC").value};
-  const proof=$("proof").value.trim();
-  if(!guesses.A||!guesses.B||!guesses.C||!proof){
-    showResult("JAWABAN BELUM LENGKAP","Pilih identitas untuk ketiga dewa dan isi pembuktian singkatmu.",false);tone(190,.2);return;
-  }
-  if(new Set(Object.values(guesses)).size!==3){
-    showResult("IDENTITAS TIDAK VALID","Setiap dewa harus memiliki identitas berbeda: TRUE, FALSE, dan RANDOM.",false);tone(190,.2);return;
-  }
-  const correct=deriveIdentity();
-  const passed=["A","B","C"].every(god=>guesses[god]===correct[god]);
-  if(passed){
-    showResult("RAHASIA TERUNGKAP",`Selamat, ${escapeHTML(name)}! Kamu berhasil mengungkap identitas ketiga dewa dan menaklukkan tantangan Three Gods.`,true);
-    tone(660,.18,"triangle");setTimeout(()=>tone(880,.25,"triangle"),180);
-    speak(`Selamat ${name}. Kamu berhasil. Rahasia ketiga dewa telah terungkap.`, "god");
-  }else{
-    showResult("COBA PIKIRKAN LAGI","Kesimpulanmu belum tepat. Periksa kembali catatan DA dan JA, lalu coba susun identitas ketiga dewa sekali lagi.",false);
-    tone(220,.25);speak("Belum tepat. Periksa kembali catatan jawabanmu.");
-  }
-}
-function showResult(title,message,success){
-  const result=$("result");result.classList.remove("hidden");result.innerHTML="";
-  const heading=document.createElement("h3");heading.textContent=title;
-  const paragraph=document.createElement("p");paragraph.textContent=message;
-  result.append(heading,paragraph);
-  if(success){
-    const link=document.createElement("a");link.href=prizeURL;link.target="_blank";link.rel="noopener noreferrer";
-    link.textContent="AMBIL HADIAH VIA WHATSAPP ↗";result.appendChild(link);
-  }
-  result.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function escapeHTML(value){return value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
-for(let i=0;i<85;i++){
-  const star=document.createElement("i");star.className="star";
-  star.style.left=`${Math.random()*100}%`;star.style.top=`${Math.random()*100}%`;
-  star.style.animationDelay=`${Math.random()*3}s`;star.style.animationDuration=`${2+Math.random()*4}s`;
-  $("stars").appendChild(star);
-}
+  $("closeWin").addEventListener("click",closeWin);
+  $("winOverlay").addEventListener("click",e=>{if(e.target===$("winOverlay"))closeWin();});
+  $("codeInput").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,8);});
+  renderPuzzle();
+  document.addEventListener("pointerdown",()=>{if(musicOn)startAmbient();},{once:true});
+})();
