@@ -31,7 +31,7 @@
     const code=shuffle([...letters,...digits],rand).join("");
     const chars=[...code], digitSum=chars.filter(c=>DIGITS.includes(c)).reduce((s,c)=>s+Number(c),0);
     const vowels=chars.filter(c=>VOWELS.includes(c)).length;
-    const lowLetters=chars.filter(c=>LETTERS.indexOf(c)<13).length;
+    const lowLetters=chars.filter(c=>LETTERS.includes(c)&&c<="M").length;
     const weighted=chars.reduce((s,c,i)=>s+rank(c)*(i+1),0)%997;
     const rises=chars.slice(1).filter((c,i)=>rank(c)>rank(chars[i])).length;
     const digitPositions=chars.map((c,i)=>DIGITS.includes(c)?i+1:0).filter(Boolean);
@@ -57,43 +57,47 @@
     $("attemptCount").textContent="000"; $("remainingCount").textContent="8 KESEMPATAN TERSISA";
     $("history").innerHTML='<div class="empty-log"><span>⌁</span><p>Belum ada percobaan.<br>Setiap analisis akan tercatat di sini.</p></div>';
     $("inputFeedback").textContent="SISTEM SIAP. MASUKKAN 16 KARAKTER.";
-    $("inputFeedback").className="input-feedback"; $("codeInput").value="";
+    $("inputFeedback").className="input-feedback"; $("codeInput").value="";paint();
     $("codeInput").disabled=false; document.querySelector(".submit-btn").disabled=false;
     $("vault").classList.remove("unlocked","shaking"); $("vaultState").textContent="LOCKED";
     $("vaultMessage").textContent="MENUNGGU KODE AKSES...";
   }
+  let muted = localStorage.getItem("literly_muted")==="1", master=null;
   function audio() {
+    if(muted) return false;
     try {
-      audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+      if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination); }
       if(audioCtx.state==="suspended") audioCtx.resume();
-      audioReady=true; return true;
+      return true;
     } catch(e) { return false; }
   }
-  function tone(freq=440,duration=.1,type="sine",volume=.04,delay=0) {
-    if(!audio()) return;
-    const t=audioCtx.currentTime+delay, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type=type; osc.frequency.setValueAtTime(freq,t);
-    gain.gain.setValueAtTime(.0001,t); gain.gain.exponentialRampToValueAtTime(volume,t+.015);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t+duration+.03);
+  // [frekuensi awal, frekuensi akhir, durasi, jenis gelombang, volume, jeda]
+  function tone(f,to,dur,type,vol,delay=0) {
+    const t=audioCtx.currentTime+delay, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.02);
   }
-  function sfx(name) {
-    const sets={
-      click:[[720,.045,"square",.025,0]],
-      enter:[[260,.12,"sine",.03,0],[390,.16,"triangle",.025,.1],[520,.2,"triangle",.02,.22]],
-      type:[[460,.035,"square",.012,0]],
-      guess:[[180,.08,"sawtooth",.025,0],[310,.09,"triangle",.025,.08],[460,.12,"sine",.02,.17]],
-      wrong:[[260,.13,"sawtooth",.035,0],[190,.2,"square",.025,.12]],
-      near:[[440,.12,"triangle",.03,0],[660,.15,"triangle",.03,.12]],
-      win:[[392,.18,"triangle",.045,0],[494,.18,"triangle",.045,.13],[587,.22,"triangle",.045,.26],[784,.4,"sine",.05,.4]],
-      lock:[[150,.25,"sawtooth",.04,0],[90,.32,"square",.03,.18]]
-    };
-    (sets[name]||sets.click).forEach(a=>tone(...a));
+  const SFX={
+    type:[[1900,900,.03,"square",.025]],
+    click:[[500,200,.06,"triangle",.08]],
+    enter:[[140,70,.18,"sine",.15],[900,500,.05,"square",.02,.12]],
+    guess:[0,1,2,3].map(i=>[1200,600,.04,"square",.03,i*.09]),
+    wrong:[[180,90,.22,"sawtooth",.06],[150,75,.25,"sawtooth",.06,.14]],
+    near:[[660,660,.14,"sine",.09],[990,990,.25,"sine",.09,.12]],
+    lock:[[110,40,.45,"sine",.25],[320,120,.12,"square",.04,.05]],
+    win:[[110,45,.4,"sine",.22],...[523,659,784,1047].map((f,i)=>[f,f,.6,"triangle",.07,.3+i*.11])]
+  };
+  function sfx(name){ if(audio()) SFX[name].forEach(a=>tone(...a)); }
+  function paint() {
+    const v=$("codeInput").value;
+    [...$("slots").children].forEach((s,i)=>{ const c=v[i]||""; if(s.textContent!==c){s.textContent=c; s.classList.toggle("on",!!c);} });
+    $("dialCount").textContent=v.length; $("dial").style.transform=`rotate(${v.length*22.5}deg)`;
   }
   function addHistory(guess,exact,misplaced) {
     const row=document.createElement("div"); row.className="log-row";
     const digits=document.createElement("div"); digits.className="log-code";
-    [...guess].forEach((c,i)=>{const d=document.createElement("span");d.className="log-digit "+(c===puzzle.code[i]?"exact":puzzle.code.includes(c)?"misplaced":"");d.textContent=c;digits.appendChild(d);});
+    [...guess].forEach((c,i)=>{const d=document.createElement("span");d.className="log-digit "+(c===puzzle.code[i]?"exact":puzzle.code.includes(c)?"misplaced":"");d.textContent=c;d.style.animationDelay=i*45+"ms";digits.appendChild(d);});
     const meta=document.createElement("div");meta.className="log-meta";
     const b=document.createElement("b");b.textContent=`${exact} TEPAT / ${misplaced} ADA`;
     const small=document.createElement("span");small.textContent=`PERCOBAAN ${attempts}`;
@@ -123,7 +127,7 @@
     feedback.className="input-feedback "+(exact>=8?"good":"error");
     $("vault").classList.remove("shaking"); void $("vault").offsetWidth; $("vault").classList.add("shaking");
     sfx(exact>=8?"near":"guess");
-    input.value="";
+    input.value="";paint();
     if(attempts>=8)endGame();
   }
   function win() {
@@ -143,7 +147,6 @@
     const old=e.target.value; e.target.value=old.toUpperCase().replace(/[^A-Z0-4]/g,"").slice(0,16);
     if(e.target.value.length>old.length)sfx("type");
   });
-  document.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{if(btn!==document.querySelector(".submit-btn"))sfx("click");}));
   $("newPuzzleBtn").addEventListener("click",()=>{
     let next=(getSeed()+1)%MAX_SEED;if(!next)next=1;localStorage.setItem(STORAGE_KEY,String(next));
     renderPuzzle();sfx("enter");
@@ -155,10 +158,10 @@
   window.addEventListener("blur",()=>{shield();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)shield();});
   window.addEventListener("beforeprint",shield);
-  // Best-effort start sound. Browsers may require the first user gesture.
-  window.addEventListener("load",()=>{audio();sfx("enter");},{once:true});
-  const unlockAudio=()=>{audio();sfx("enter");document.removeEventListener("pointerdown",unlockAudio);document.removeEventListener("keydown",unlockAudio);};
-  document.addEventListener("pointerdown",unlockAudio,{once:true});
-  document.addEventListener("keydown",unlockAudio,{once:true});
+  $("slots").innerHTML="<i></i>".repeat(16);
+  function label(){ $("soundBtn").textContent=muted?"Suara: mati":"Suara: nyala"; $("soundBtn").setAttribute("aria-pressed",String(!muted)); }
+  $("soundBtn").addEventListener("click",()=>{ muted=!muted; localStorage.setItem("literly_muted",muted?"1":"0"); label(); sfx("click"); });
+  $("codeInput").addEventListener("input",paint);
+  label();
   renderPuzzle();
 })();

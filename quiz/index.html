@@ -3,104 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b16">
+  <meta name="theme-color" content="#17242c">
   <title>THE SECRET CODE | LITERLY NEWS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="noise"></div>
-  <div class="scanlines"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="../" aria-label="Kembali ke Literly News"><span class="brand-mark">LN</span><span>LITERLY <b>NEWS</b></span></a>
-      <div class="top-actions">
-        <span class="status"><i></i> SYSTEM ONLINE</span>
-        <span class="sound-status">♫ AUDIO SYSTEM ACTIVE</span>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> CLASSIFIED ACCESS PROTOCOL <span class="eyebrow-line"></span></div>
-      <h1>THE <em>SECRET</em><br>CODE<span class="title-dot">.</span></h1>
-      <p class="subtitle">SATU BRANKAS. 16 KARAKTER. HANYA 8 KESEMPATAN.</p>
-      <div class="hero-rule"><span></span></div>
-    </section>
-
-    <section class="mission-grid">
-      <article class="panel mission-panel">
-        <div class="panel-head"><span class="panel-index">01 / MISSION</span><span class="panel-tag">CONFIDENTIAL</span></div>
-        <h2>PECAHKAN KODENYA</h2>
-        <p class="mission-copy">Sebuah brankas terenkripsi mengunci hadiah rahasia. Temukan <b>16 karakter unik</b> dengan membaca petunjuk dan menganalisis hasil setiap percobaan.</p>
-        <div class="rules">
-          <div><span class="rule-no">A</span><span>Setiap karakter hanya muncul satu kali.</span></div>
-          <div><span class="rule-no">B</span><span>Masukkan 16 karakter: huruf A–Z dan angka 0–4.</span></div>
-          <div><span class="rule-no">C</span><span>Kamu hanya memiliki 8 kesempatan.</span></div>
-        </div>
-        <div class="challenge-id"><span>PUZZLE ID</span><strong id="puzzleId">------</strong><span class="local-label">LOCAL INSTANCE</span></div>
-      </article>
-
-      <article class="panel vault-panel">
-        <div class="panel-head"><span class="panel-index">02 / VAULT</span><span class="vault-state" id="vaultState">LOCKED</span></div>
-        <div class="vault-wrap" id="vault">
-          <div class="vault-ring ring-one"></div><div class="vault-ring ring-two"></div>
-          <div class="vault-face">
-            <div class="vault-bolts"><i></i><i></i><i></i><i></i></div>
-            <div class="vault-wheel"><div class="wheel-core"><span>16</span><small>CHAR</small></div></div>
-            <div class="vault-lock"><span></span></div>
-            <div class="vault-label">SECURE VAULT <b>/// 24-BIT</b></div>
-          </div>
-        </div>
-        <div class="vault-caption"><span class="pulse-dot"></span><span id="vaultMessage">MENUNGGU KODE AKSES...</span></div>
-      </article>
-    </section>
-
-    <section class="panel clue-panel">
-      <div class="panel-head"><span class="panel-index">03 / INTELLIGENCE</span><span class="panel-tag">ENCRYPTED CLUES</span></div>
-      <div class="clue-heading"><div><h2>PETUNJUK MISI</h2><p>Gunakan semua informasi. Satu petunjuk bisa mengubah segalanya.</p></div><div class="clue-symbol">⌁</div></div>
-      <div class="clue-grid" id="clueGrid">
-        <div class="clue-card"><span class="clue-number">CLUE 01</span><strong>MEMUAT DATA...</strong></div>
-      </div>
-      <div class="decoy-note"><span class="decoy-icon">!</span><div><b>PROTOKOL UMPAN / DECOY SIGNAL</b><p id="decoyText">Menganalisis sinyal pengecoh...</p></div></div>
-    </section>
-
-    <section class="play-grid">
-      <article class="panel input-panel">
-        <div class="panel-head"><span class="panel-index">04 / ACCESS TERMINAL</span><span class="panel-tag">16-CHAR INPUT</span></div>
-        <h2>MASUKKAN KODE</h2>
-        <p class="input-hint">Ketik 16 karakter unik (A–Z dan angka 0–4).</p>
-        <form id="guessForm" autocomplete="off">
-          <label class="sr-only" for="codeInput">Kode rahasia 16 karakter</label>
-          <input id="codeInput" type="text" inputmode="text" maxlength="16" placeholder="16 KARAKTER" aria-label="Masukkan 16 karakter kode">
-          <button class="submit-btn" type="submit"><span>VERIFIKASI KODE</span><b>↗</b></button>
-        </form>
-        <div class="input-feedback" id="inputFeedback" aria-live="polite">SISTEM SIAP. MENUNGGU INPUT.</div>
-        <div class="attempt-row"><span>TOTAL PERCOBAAN</span><strong id="attemptCount">000</strong><span class="unlimited" id="remainingCount">8 KESEMPATAN TERSISA</span></div>
-      </article>
-
-      <article class="panel analysis-panel">
-        <div class="panel-head"><span class="panel-index">05 / ANALYSIS LOG</span><span class="panel-tag">LIVE FEEDBACK</span></div>
-        <h2>HASIL ANALISIS</h2>
-        <div class="legend">
-          <span><i class="exact"></i> TEPAT POSISI</span>
-          <span><i class="misplaced"></i> ANGKA BENAR</span>
-          <span><i class="wrong"></i> TIDAK ADA</span>
-        </div>
-        <div class="history" id="history"><div class="empty-log"><span>⌁</span><p>Belum ada percobaan.<br>Hasil analisismu akan muncul di sini.</p></div></div>
-      </article>
-    </section>
-
-    <section class="bottom-bar">
-      <div><span class="tiny-square"></span> LITERLY NEWS // DIGITAL CHALLENGE</div>
-      <button id="newPuzzleBtn" type="button" class="new-puzzle">GENERATE NEW PUZZLE ↻</button>
-    </section>
-    <footer>DESIGNED FOR THE CURIOUS <span>•</span> THINK BEFORE YOU ENTER</footer>
-  </main>
-
+<main class="shell">
+ <header class="topbar"><a class="brand" href="../">Literly News</a><button id="soundBtn" type="button" aria-pressed="true">Suara: nyala</button></header>
+ <section class="hero">
+  <div class="vault" id="vault" aria-hidden="true"><div class="dial" id="dial"></div><b id="dialCount">0</b></div>
+  <div><h1>The Secret Code</h1><p>Buka brankas dengan menebak 16 karakter dalam 8 percobaan.</p>
+  <p class="state"><span id="vaultState">LOCKED</span> <span id="vaultMessage">MENUNGGU KODE AKSES...</span></p></div>
+ </section>
+ <div class="layout">
+  <section class="panel clues"><h2>Petunjuk</h2>
+   <p class="rules">Pakai huruf A–Z dan angka 0–4. Tidak boleh ada karakter berulang.</p>
+   <div id="clueGrid"></div><p class="decoy" id="decoyText"></p></section>
+  <div>
+   <section class="panel terminal"><h2>Masukkan kode</h2>
+    <form id="guessForm" autocomplete="off">
+     <label class="slots"><span class="sr-only">Kode 16 karakter</span><input id="codeInput" maxlength="16" autocapitalize="characters" spellcheck="false" autocorrect="off"><span id="slots" aria-hidden="true"></span></label>
+     <button class="submit-btn" type="submit">Verifikasi kode</button>
+    </form>
+    <div class="input-feedback" id="inputFeedback" aria-live="polite"></div>
+    <p class="count">Percobaan <b id="attemptCount">000</b><span id="remainingCount"></span></p>
+   </section>
+   <section class="panel"><h2>Hasil analisis</h2>
+    <p class="legend"><span><i class="exact"></i>Posisi tepat</span><span><i class="misplaced"></i>Ada, salah posisi</span><span><i></i>Tidak ada</span></p>
+    <div id="history"></div></section>
+  </div>
+ </div>
+ <footer><span>Puzzle <b id="puzzleId">------</b></span><button id="newPuzzleBtn" type="button">Puzzle baru</button></footer>
+</main>
   <div class="win-overlay" id="winOverlay" aria-hidden="true">
     <div class="win-card">
-      <div class="win-kicker">ACCESS GRANTED / 100%</div>
+      <div class="win-kicker">Akses diterima</div>
       <div class="win-emblem">✓</div>
-      <h2>VAULT<br><em>UNLOCKED.</em></h2>
+      <h2>Brankas terbuka</h2>
       <p>Kamu berhasil memecahkan kode rahasia.</p>
       <div class="win-code" id="winCode">XXXXXXXXXXXXXXXX</div>
       <a class="reward-btn" href="https://wa.me/6283192610735/?text=aku+berhasil" target="_blank" rel="noopener">AMBIL HADIAH VIA WHATSAPP ↗</a>
