@@ -15,14 +15,14 @@
       <a class="brand" href="../" aria-label="Kembali ke Literly News"><span class="brand-mark">LN</span><span>LITERLY <b>NEWS</b></span></a>
       <div class="top-actions">
         <span class="status"><i></i> SYSTEM ONLINE</span>
-        <button id="soundBtn" class="icon-btn" type="button" aria-label="Aktifkan atau matikan suara">♫ SOUND ON</button>
+        <span class="sound-status">♫ AUDIO SYSTEM ACTIVE</span>
       </div>
     </header>
 
     <section class="hero">
       <div class="eyebrow"><span class="eyebrow-line"></span> CLASSIFIED ACCESS PROTOCOL <span class="eyebrow-line"></span></div>
       <h1>THE <em>SECRET</em><br>CODE<span class="title-dot">.</span></h1>
-      <p class="subtitle">SATU BRANKAS. DELAPAN DIGIT. TAK ADA JALAN PINTAS.</p>
+      <p class="subtitle">SATU BRANKAS. 16 KARAKTER. HANYA 8 KESEMPATAN.</p>
       <div class="hero-rule"><span></span></div>
     </section>
 
@@ -30,11 +30,11 @@
       <article class="panel mission-panel">
         <div class="panel-head"><span class="panel-index">01 / MISSION</span><span class="panel-tag">CONFIDENTIAL</span></div>
         <h2>PECAHKAN KODENYA</h2>
-        <p class="mission-copy">Sebuah brankas terenkripsi mengunci hadiah rahasia. Temukan <b>8 digit unik</b> dengan membaca petunjuk dan menganalisis hasil setiap percobaan.</p>
+        <p class="mission-copy">Sebuah brankas terenkripsi mengunci hadiah rahasia. Temukan <b>16 karakter unik</b> dengan membaca petunjuk dan menganalisis hasil setiap percobaan.</p>
         <div class="rules">
-          <div><span class="rule-no">A</span><span>Setiap digit hanya muncul satu kali.</span></div>
-          <div><span class="rule-no">B</span><span>Masukkan tepat 8 digit, termasuk kemungkinan angka 0 di depan.</span></div>
-          <div><span class="rule-no">C</span><span>Kesempatan menebak tidak dibatasi.</span></div>
+          <div><span class="rule-no">A</span><span>Setiap karakter hanya muncul satu kali.</span></div>
+          <div><span class="rule-no">B</span><span>Masukkan 16 karakter: huruf A–Z dan angka 0–4.</span></div>
+          <div><span class="rule-no">C</span><span>Kamu hanya memiliki 8 kesempatan.</span></div>
         </div>
         <div class="challenge-id"><span>PUZZLE ID</span><strong id="puzzleId">------</strong><span class="local-label">LOCAL INSTANCE</span></div>
       </article>
@@ -45,7 +45,7 @@
           <div class="vault-ring ring-one"></div><div class="vault-ring ring-two"></div>
           <div class="vault-face">
             <div class="vault-bolts"><i></i><i></i><i></i><i></i></div>
-            <div class="vault-wheel"><div class="wheel-core"><span>８</span><small>DIGIT</small></div></div>
+            <div class="vault-wheel"><div class="wheel-core"><span>16</span><small>CHAR</small></div></div>
             <div class="vault-lock"><span></span></div>
             <div class="vault-label">SECURE VAULT <b>/// 24-BIT</b></div>
           </div>
@@ -60,21 +60,21 @@
       <div class="clue-grid" id="clueGrid">
         <div class="clue-card"><span class="clue-number">CLUE 01</span><strong>MEMUAT DATA...</strong></div>
       </div>
-      <div class="decoy-note"><span class="decoy-icon">!</span><div><b>PROTOKOL UMPAN / AI BAIT</b><p id="decoyText">Memuat digit pengecoh...</p></div></div>
+      <div class="decoy-note"><span class="decoy-icon">!</span><div><b>PROTOKOL UMPAN / DECOY SIGNAL</b><p id="decoyText">Menganalisis sinyal pengecoh...</p></div></div>
     </section>
 
     <section class="play-grid">
       <article class="panel input-panel">
-        <div class="panel-head"><span class="panel-index">04 / ACCESS TERMINAL</span><span class="panel-tag">8-DIGIT INPUT</span></div>
+        <div class="panel-head"><span class="panel-index">04 / ACCESS TERMINAL</span><span class="panel-tag">16-CHAR INPUT</span></div>
         <h2>MASUKKAN KODE</h2>
-        <p class="input-hint">Ketik 8 angka tanpa pengulangan.</p>
+        <p class="input-hint">Ketik 16 karakter unik (A–Z dan angka 0–4).</p>
         <form id="guessForm" autocomplete="off">
-          <label class="sr-only" for="codeInput">Kode rahasia 8 digit</label>
-          <input id="codeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="· · · · · · · ·" aria-label="Masukkan 8 digit kode">
+          <label class="sr-only" for="codeInput">Kode rahasia 16 karakter</label>
+          <input id="codeInput" type="text" inputmode="text" maxlength="16" placeholder="16 KARAKTER" aria-label="Masukkan 16 karakter kode">
           <button class="submit-btn" type="submit"><span>VERIFIKASI KODE</span><b>↗</b></button>
         </form>
         <div class="input-feedback" id="inputFeedback" aria-live="polite">SISTEM SIAP. MENUNGGU INPUT.</div>
-        <div class="attempt-row"><span>TOTAL PERCOBAAN</span><strong id="attemptCount">000</strong><span class="unlimited">UNLIMITED</span></div>
+        <div class="attempt-row"><span>TOTAL PERCOBAAN</span><strong id="attemptCount">000</strong><span class="unlimited" id="remainingCount">8 KESEMPATAN TERSISA</span></div>
       </article>
 
       <article class="panel analysis-panel">
@@ -102,11 +102,12 @@
       <div class="win-emblem">✓</div>
       <h2>VAULT<br><em>UNLOCKED.</em></h2>
       <p>Kamu berhasil memecahkan kode rahasia.</p>
-      <div class="win-code" id="winCode">00000000</div>
+      <div class="win-code" id="winCode">XXXXXXXXXXXXXXXX</div>
       <a class="reward-btn" href="https://wa.me/6283192610735/?text=aku+berhasil" target="_blank" rel="noopener">AMBIL HADIAH VIA WHATSAPP ↗</a>
       <button id="closeWin" class="close-win" type="button">TUTUP</button>
     </div>
   </div>
+  <div class="screen-shield" id="screenShield" aria-hidden="true"><div class="shield-box"><strong>AREA PERMAINAN TERLINDUNGI</strong><span>TIDAK BISA MENGAMBIL LAYAR</span><small>SCREEN CAPTURE DETECTED</small></div></div>
   <script src="script.js"></script>
 </body>
 </html>
